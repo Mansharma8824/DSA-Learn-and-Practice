@@ -24,11 +24,13 @@ def first_unique_char_string(string):
             frequncy[char] +=1
         else:
             frequncy[char] = 1
-    for char, index in frequncy.items():
-        if index == 1:
-            return char
+        
+    for index, char in enumerate(string):
+        if frequncy[char] == 1:
+            return index
+        
+    return -1
         
         
-           
         
 print(first_unique_char_string("loveleetcode"))
