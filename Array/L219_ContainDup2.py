@@ -26,8 +26,23 @@ def containsNearbyDuplicate(nums, k):
             if (nums[i] == nums[j]) and (abs(i - j) <= k):
                 return True
     return False
-            
+
+
+# using Hash
+def hashcontainsNearbyDuplicate(nums, k):
+    seen = set()
+    for i in range(len(nums)):
+
+        if nums[i] in seen:
+            return True
+
+        seen.add(nums[i])
+
+        if len(seen) > k:
+            seen.remove(nums[i - k])
+
+    return False         
     
     
     
-print(containsNearbyDuplicate([1,2,3,1,2,3],2))
+print(hashcontainsNearbyDuplicate([1,2,3,1],3))
